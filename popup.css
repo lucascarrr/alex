@@ -1,0 +1,242 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Helium Light Theme (default) */
+:root {
+  --bg:     #FFFFFF;
+  --bg-2:   #F2F2F7;
+  --ui:     #E5E5EA;
+  --ui-2:   #D1D1D6;
+  --ui-3:   #C7C7CC;
+  --tx-3:   #AEAEB2;
+  --tx-2:   #8E8E93;
+  --tx:     #1C1C1E;
+
+  --red:    #FF3B30;
+  --orange: #FF9500;
+  --yellow: #FFCC00;
+  --green:  #34C759;
+  --cyan:   #5AC8FA;
+  --blue:   #007AFF;
+  --purple: #AF52DE;
+  --magenta:#FF2D55;
+
+  --green-bg:  #E8F8ED;
+  --red-bg:    #FFE5E5;
+}
+
+/* Helium Dark Theme */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg:     #1C1C1E;
+    --bg-2:   #2C2C2E;
+    --ui:     #3A3A3C;
+    --ui-2:   #48484A;
+    --ui-3:   #545456;
+    --tx-3:   #636366;
+    --tx-2:   #8E8E93;
+    --tx:     #F5F5F7;
+
+    --red:    #FF453A;
+    --orange: #FF9F0A;
+    --yellow: #FFD60A;
+    --green:  #30D158;
+    --cyan:   #64D2FF;
+    --blue:   #0A84FF;
+    --purple: #BF5AF2;
+    --magenta:#FF375F;
+
+    --green-bg:  #0D2B15;
+    --red-bg:    #3B1014;
+  }
+}
+
+body {
+  width: 280px;
+  height: 400px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 14px;
+  color: var(--tx);
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  position: sticky;
+  top: 0;
+  background: var(--bg);
+  z-index: 1;
+}
+
+h1 {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.2px;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.close-btn {
+  background: none;
+  border: none;
+  color: var(--tx-3);
+  font-size: 20px;
+  cursor: pointer;
+  padding: 0 2px;
+  line-height: 1;
+}
+
+.close-btn:hover {
+  color: var(--tx);
+}
+
+#save-btn {
+  background: none;
+  color: var(--blue);
+  border: none;
+  padding: 4px 0;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+#save-btn:hover {
+  opacity: 0.7;
+}
+
+.status {
+  padding: 8px 20px;
+  font-size: 13px;
+  font-weight: 500;
+  text-align: center;
+}
+
+.status.success {
+  background: var(--green-bg);
+  color: var(--green);
+}
+
+.status.error {
+  background: var(--red-bg);
+  color: var(--red);
+}
+
+.hidden {
+  display: none;
+}
+
+ul {
+  list-style: none;
+  padding: 0 8px;
+  flex: 1;
+  overflow-y: auto;
+}
+
+li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 12px;
+  border-radius: 8px;
+}
+
+li:hover {
+  background: var(--bg-2);
+}
+
+li .info {
+  flex: 1;
+  min-width: 0;
+}
+
+li.dragging {
+  opacity: 0.4;
+}
+
+li.drag-over {
+  border-top: 2px solid var(--blue);
+}
+
+li .title {
+  display: block;
+  font-weight: 400;
+  font-size: 14px;
+  color: var(--tx);
+  text-decoration: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+
+li .title:hover {
+  color: var(--blue);
+}
+
+li .url {
+  display: block;
+  font-size: 12px;
+  color: var(--tx-3);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-top: 2px;
+}
+
+li .date {
+  display: none;
+}
+
+li .remove-btn {
+  background: none;
+  border: none;
+  color: var(--tx-3);
+  font-size: 16px;
+  cursor: pointer;
+  padding: 2px 4px;
+  line-height: 1;
+  flex-shrink: 0;
+  border-radius: 4px;
+}
+
+li .remove-btn:hover {
+  color: var(--red);
+  background: var(--bg-2);
+}
+
+li .title-input {
+  font: inherit;
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--tx);
+  background: var(--bg-2);
+  border: 1px solid var(--ui-2);
+  border-radius: 6px;
+  padding: 2px 6px;
+  width: 100%;
+  outline: none;
+}
+
+li .title-input:focus {
+  border-color: var(--blue);
+}
+
+.empty {
+  text-align: center;
+  padding: 40px 20px;
+  color: var(--tx-3);
+  font-size: 14px;
+}

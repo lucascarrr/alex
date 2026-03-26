@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="popup.css">
+  <style>
+    body {
+      width: 100%;
+      height: 100vh;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>Reading List</h1>
+    <div class="header-actions">
+      <button id="save-btn">+ Save This Page</button>
+      <button id="close-btn" class="close-btn" title="Close">&times;</button>
+    </div>
+  </div>
+  <div id="status" class="status hidden"></div>
+  <ul id="list"></ul>
+  <p id="empty-msg" class="empty hidden">No saved pages yet.</p>
+  <script src="popup.js"></script>
+</body>
+</html>
